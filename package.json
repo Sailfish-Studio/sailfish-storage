@@ -8,7 +8,7 @@
   "browser": "./src/index.js",
   "scripts": {
     "prepublishOnly": "npm run build",
-    "build": "webpack --progress --colors --bail",
+    "build": "vite build",
     "test": "npm run test:lint && npm run test:unit && npm run test:integration",
     "test:lint": "eslint .",
     "test:integration": "node --require ./test/setup.js --test \"test/integration/*.test.js\"",
@@ -36,11 +36,13 @@
     "file-loader": "4.1.0",
     "json": "^9.0.4",
     "webpack": "4.47.0",
-    "webpack-cli": "3.1.2"
+    "webpack-cli": "3.1.2",
+    "vite": "^8.4.2"
   },
   "overrides": {
     "webpack@4.47.0": {
       "terser-webpack-plugin": "^4.2.3"
     }
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }
