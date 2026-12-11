@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const KNOWN_LOADER = /(raw-loader|url-loader|worker-loader|file-loader|base64-loader|arraybuffer-loader|css-loader)/;
+const KNOWN_LOADER = /(raw-loader|url-loader|worker-loader|file-loader|base64-loader|arraybuffer-loader|css-loader|ify-loader)/;
 // @why 不能用 `\0` 前缀（Rollup 惯例）：Vite 8 的依赖扫描阶段由 Rolldown 独立执行，
 // 它不认 \0 虚拟模块，会把 id 当成路径去解析，症状是扫描期 PARSE_ERROR 且报错里
 // 出现整段 css 内容 —— 看起来像 css 语法错，实际是 id 格式问题。
@@ -84,6 +84,11 @@ export const webpackInlineLoaderCompat = () => ({
             return null;
         }
 
+        // @why ify-loader 后面跟的是裸包名（如 !ify-loader!linebreak），不是相对路径，
+        // path.resolve 会拼出错路径。把它编码成裸模块标识，load 阶段直接 require。
+        if (head.includes('ify-loader')) {
+            return `${VIRTUAL_PREFIX}ify-module.js?f=${Buffer.from(resource).toString('base64url')}`;
+        }
         const base = importer ? path.dirname(importer) : process.cwd();
         const resolved = path.resolve(base, resource);
         const kind = isRecolor
@@ -99,6 +104,11 @@ export const webpackInlineLoaderCompat = () => ({
     load (id) {
         if (!id.startsWith(VIRTUAL_PREFIX)) {
             return null;
+        }
+        // @why ify-module 的 f 参数是裸包名不是文件路径，不能走下面的 resolveFile。
+        if (id.startsWith(`${VIRTUAL_PREFIX}ify-module`)) {
+            const mod = Buffer.from(id.slice(id.indexOf('?f=') + 3), 'base64url').toString();
+            return `module.exports = require(${JSON.stringify(mod)});`;
         }
         const body = id.slice(VIRTUAL_PREFIX.length);
         const q = body.indexOf('?f=');
@@ -201,6 +211,7 @@ export const webpackInlineLoaderCompat = () => ({
             // 主流程（unsandboxed / 加载内置扩展）不受影响。
             return wrap(fs.readFileSync(file, 'utf8'));
         }
+
 
         return null;
     }
