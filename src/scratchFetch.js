@@ -1,4 +1,4 @@
-const crossFetch = require('cross-fetch');
+import crossFetch from 'cross-fetch';
 
 /**
  * Metadata header names
@@ -102,7 +102,15 @@ const unsetMetadata = name => {
     metadata.delete(name);
 };
 
-module.exports = {
+/**
+ * Retrieve a named request metadata item.
+ * Only for use in tests.
+ * @param {RequestMetadata} name The name of the metadata item to retrieve.
+ * @returns {any} value The value of the metadata item, or `undefined` if it was not found.
+ */
+export const getMetadata = name => metadata.get(name);
+
+const scratchFetchModule = {
     default: scratchFetch,
 
     Headers: crossFetch.Headers,
@@ -110,17 +118,10 @@ module.exports = {
     applyMetadata,
     scratchFetch,
     setMetadata,
-    unsetMetadata
+    unsetMetadata,
+    getMetadata
 };
 
-if (process.env.NODE_ENV === 'development') {
-    /**
-     * Retrieve a named request metadata item.
-     * Only for use in tests.
-     * @param {RequestMetadata} name The name of the metadata item to retrieve.
-     * @returns {any} value The value of the metadata item, or `undefined` if it was not found.
-     */
-    const getMetadata = name => metadata.get(name);
-
-    module.exports.getMetadata = getMetadata;
-}
+export const Headers = crossFetch.Headers;
+export {RequestMetadata, applyMetadata, scratchFetch, setMetadata, unsetMetadata};
+export default scratchFetchModule;

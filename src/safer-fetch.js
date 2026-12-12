@@ -1,6 +1,6 @@
 /* eslint-disable no-use-before-define */
 
-const {scratchFetch} = require('./scratchFetch');
+import {scratchFetch} from './scratchFetch';
 
 // This throttles and retries scratchFetch() to mitigate the effect of random network errors and
 // random browser errors (especially in Chrome)
@@ -69,4 +69,4 @@ const saferFetch = (url, options) => new Promise(resolve => {
     checkStartNextFetch();
 });
 
-module.exports = saferFetch;
+export default saferFetch;

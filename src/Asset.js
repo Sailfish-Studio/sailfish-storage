@@ -1,4 +1,4 @@
-const md5 = require('./md5');
+import md5 from './md5';
 
 /**
  * The maximum length of a chunk before encoding it into base64.
@@ -16,14 +16,14 @@ const BTOA_CHUNK_MAX_LENGTH = 32766;
  */
 let fromCharCode = null;
 
+import base64js from 'base64-js';
+
 const memoizedStrings = {};
 
 const memoizedToString = (assetId, data) => {
     if (!Object.prototype.hasOwnProperty.call(memoizedStrings, assetId)) {
         if (typeof btoa === 'undefined') {
             // Use a library that does not need btoa to run.
-            /* eslint-disable-next-line global-require */
-            const base64js = require('base64-js');
             memoizedStrings[assetId] = base64js.fromByteArray(data);
         } else {
             // Native btoa is faster than javascript translation. Use js to
@@ -150,4 +150,4 @@ class Asset {
     }
 }
 
-module.exports = Asset;
+export default Asset;

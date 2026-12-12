@@ -1,6 +1,6 @@
-const {scratchFetch} = require('./scratchFetch');
-const saferFetch = require('./safer-fetch');
-const isNullResponse = require('./isNullResponse');
+import {scratchFetch} from './scratchFetch';
+import saferFetch from './safer-fetch';
+import isNullResponse from './isNullResponse';
 
 /**
  * @typedef {Request & {withCredentials: boolean}} ScratchSendRequest
@@ -58,4 +58,4 @@ class FetchTool {
     }
 }
 
-module.exports = FetchTool;
+export default FetchTool;

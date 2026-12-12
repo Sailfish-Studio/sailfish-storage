@@ -17,4 +17,4 @@ const DataFormat = {
     WOFF2: 'woff2'
 };
 
-module.exports = DataFormat;
+export default DataFormat;

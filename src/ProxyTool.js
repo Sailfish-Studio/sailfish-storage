@@ -1,5 +1,5 @@
-const FetchWorkerTool = require('./FetchWorkerTool');
-const FetchTool = require('./FetchTool');
+import FetchWorkerTool from './FetchWorkerTool';
+import FetchTool from './FetchTool';
 
 /**
  * @typedef {object} Request
@@ -101,4 +101,4 @@ ProxyTool.TOOL_FILTER = {
     READY: 'ready'
 };
 
-module.exports = ProxyTool;
+export default ProxyTool;
