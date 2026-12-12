@@ -305,4 +305,4 @@ const md5 = data => {
     throw new TypeError('md5: unsupported input type');
 };
 
-module.exports = md5;
+export default md5;

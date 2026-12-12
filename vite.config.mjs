@@ -13,7 +13,7 @@ export default defineConfig({
         },
         rollupOptions: {
             // @why 依赖全部 external，交给消费方解析，避免重复实例与 webpack 专用 loader 被打包。
-            external: ["@babel/runtime","@turbowarp/nanolog","arraybuffer-loader","base64-js","cross-fetch","worker-loader"]
+            external: ["@babel/runtime","@sailfish/nanolog","arraybuffer-loader","base64-js","cross-fetch","worker-loader"]
         }
     }
 });

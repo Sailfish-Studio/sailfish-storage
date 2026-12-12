@@ -1,7 +1,7 @@
 /* eslint-env worker */
 
-const isNullResponse = require('./isNullResponse');
-const saferFetch = require('./safer-fetch');
+import isNullResponse from './isNullResponse';
+import saferFetch from './safer-fetch';
 
 const complete = [];
 

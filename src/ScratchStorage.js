@@ -1,11 +1,11 @@
-const BuiltinHelper = require('./BuiltinHelper');
-const WebHelper = require('./WebHelper');
-const md5 = require('./md5');
+import BuiltinHelper from './BuiltinHelper';
+import WebHelper from './WebHelper';
+import md5 from './md5';
 
-const _Asset = require('./Asset');
-const _AssetType = require('./AssetType');
-const _DataFormat = require('./DataFormat');
-const _scratchFetch = require('./scratchFetch');
+import _Asset from './Asset';
+import _AssetType from './AssetType';
+import _DataFormat from './DataFormat';
+import _scratchFetch from './scratchFetch';
 
 class ScratchStorage {
     constructor () {
@@ -247,4 +247,4 @@ class ScratchStorage {
     }
 }
 
-module.exports = ScratchStorage;
+export default ScratchStorage;

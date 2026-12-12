@@ -1,6 +1,6 @@
-const Asset = require('./Asset');
-const Helper = require('./Helper');
-const ProxyTool = require('./ProxyTool');
+import Asset from './Asset';
+import Helper from './Helper';
+import ProxyTool from './ProxyTool';
 
 const ensureRequestConfig = reqConfig => {
     if (typeof reqConfig === 'string') {
@@ -189,4 +189,4 @@ class WebHelper extends Helper {
     }
 }
 
-module.exports = WebHelper;
+export default WebHelper;

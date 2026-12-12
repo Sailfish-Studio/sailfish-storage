@@ -1,4 +1,4 @@
-const {Headers, applyMetadata} = require('./scratchFetch');
+import {Headers, applyMetadata} from './scratchFetch';
 
 /**
  * Get and send assets with a worker that uses fetch.
@@ -33,10 +33,12 @@ class PrivateFetchWorkerTool {
 
         try {
             if (this.isGetSupported) {
-                // eslint-disable-next-line global-require
-                const FetchWorker = require('worker-loader?{"inline":true,"fallback":true}!./FetchWorkerTool.worker');
-
-                const worker = new FetchWorker();
+                // @why Vite 原生 worker 写法：new URL(..., import.meta.url) 让构建器
+                // 识别这是 worker 入口并单独打包，不能用 webpack 的 worker-loader 语法。
+                const worker = new Worker(
+                    new URL('./FetchWorkerTool.worker.js', import.meta.url),
+                    {type: 'module'}
+                );
 
                 worker.addEventListener('message', ({data}) => {
                     if (data.support) {
@@ -190,4 +192,4 @@ class PublicFetchWorkerTool {
     }
 }
 
-module.exports = PublicFetchWorkerTool;
+export default PublicFetchWorkerTool;

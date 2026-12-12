@@ -1,9 +1,12 @@
-const md5 = require('./md5');
+import md5 from './md5';
+import defaultBitmap from './builtins/defaultBitmap.png?inline';
+import defaultSound from './builtins/defaultSound.wav?inline';
+import defaultVector from './builtins/defaultVector.svg?inline';
 
-const Asset = require('./Asset');
-const AssetType = require('./AssetType');
-const DataFormat = require('./DataFormat');
-const Helper = require('./Helper');
+import Asset from './Asset';
+import AssetType from './AssetType';
+import DataFormat from './DataFormat';
+import Helper from './Helper';
 
 /**
  * @typedef {object} BuiltinAssetRecord
@@ -13,6 +16,10 @@ const Helper = require('./Helper');
  * @property {Buffer} data - The asset's data.
  */
 
+// @why 资源用 `?inline` 强制内联成 data URI：BuiltinHelper 在模块顶层同步构造，
+// 没有机会 await fetch；同时避免构建工具把 png 变成异步 URL。
+const dataUriToBuffer = dataUri => Buffer.from(dataUri.slice(dataUri.indexOf(',') + 1), 'base64');
+
 /**
  * @type {BuiltinAssetRecord[]}
  */
@@ -21,25 +28,19 @@ const DefaultAssets = [
         type: AssetType.ImageBitmap,
         format: DataFormat.PNG,
         id: null,
-        data: Buffer.from(
-            require('./builtins/defaultBitmap.png') // eslint-disable-line global-require
-        )
+        data: dataUriToBuffer(defaultBitmap)
     },
     {
         type: AssetType.Sound,
         format: DataFormat.WAV,
         id: null,
-        data: Buffer.from(
-            require('./builtins/defaultSound.wav') // eslint-disable-line global-require
-        )
+        data: dataUriToBuffer(defaultSound)
     },
     {
         type: AssetType.ImageVector,
         format: DataFormat.SVG,
         id: null,
-        data: Buffer.from(
-            require('./builtins/defaultVector.svg') // eslint-disable-line global-require
-        )
+        data: dataUriToBuffer(defaultVector)
     }
 ];
 
@@ -160,4 +161,4 @@ class BuiltinHelper extends Helper {
     }
 }
 
-module.exports = BuiltinHelper;
+export default BuiltinHelper;
